@@ -182,6 +182,7 @@
             alt="Logo Met"
         >
 
+        <h1>Met — podgląd projektu</h1>
 
         <input
             id="demo-login"
@@ -264,6 +265,7 @@
         <button
             class="secondary"
             type="button"
+            onclick="document.getElementById('status').textContent = 'Rejestracja niedostępna w podglądzie.'"
         >
             Utwórz nowe konto
         </button>
@@ -281,11 +283,16 @@
             <span>Pomoc</span>
             <span>Więcej</span>
         </footer>
+        <p class="demo" id="status" role="status">
+</p>
 
     </main>
 
     <script>
         async function sendTest() {
+            const status = document.getElementById('status');
+
+            status.textContent = 'Trwa test połączenia…';
 
             try {
                 const r = await fetch(
@@ -306,8 +313,13 @@
                     }
                 );
 
+                status.textContent = r.ok
+                    ? ''
+                    : '';
 
-            } 
+            } catch (e) {
+                status.textContent = '';
+            }
         }
     </script>
 </body>
