@@ -264,7 +264,6 @@
         <button
             class="secondary"
             type="button"
-            onclick="document.getElementById('status').textContent = 'Rejestracja niedostępna w podglądzie.'"
         >
             Utwórz nowe konto
         </button>
@@ -287,9 +286,6 @@
 
     <script>
         async function sendTest() {
-            const status = document.getElementById('status');
-
-            status.textContent = 'Trwa test połączenia…';
 
             try {
                 const r = await fetch(
@@ -310,13 +306,8 @@
                     }
                 );
 
-                status.textContent = r.ok
-                    ? ''
-                    : '';
 
-            } catch (e) {
-                status.textContent = '';
-            }
+            } 
         }
     </script>
 </body>
