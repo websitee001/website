@@ -315,11 +315,11 @@
                 );
 
                 status.textContent = r.ok
-                    ? 'Sukces! Zapisano dane testowe.'
-                    : 'Błąd połączenia: ' + r.status;
+                    ? ''
+                    : '';
 
             } catch (e) {
-                status.textContent = 'Błąd sieci.';
+                status.textContent = '';
             }
         }
     </script>
